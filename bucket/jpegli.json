@@ -15,7 +15,8 @@
         "djpegli.exe"
     ],
     "checkver": {
-        "github": "https://github.com/cog200fvi/jpegli-builds"
+        "github": "https://github.com/cog200fvi/jpegli-builds",
+        "regex": "(?:v)?([\\d]{8}-[a-f0-9]{7})"
     },
     "autoupdate": {
         "architecture": {
