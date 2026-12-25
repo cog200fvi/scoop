@@ -1,0 +1,40 @@
+{
+    "version": "1.9.1",
+    "description": "An open source media player built with Qt/QML and libmpv.",
+    "homepage": "https://apps.kde.org/haruna/",
+    "license": "GPL-3.0-or-later",
+    "notes": [
+        "Haruna is NOT portable: settings live in %LOCALAPPDATA%\\haruna. The standalone package does not register video file associations; set it as default player manually if wanted.",
+        "Online playback (e.g. YouTube) needs yt-dlp on PATH; 'scoop install yt-dlp' provides it."
+    ],
+    "architecture": {
+        "64bit": {
+            "url": "https://download.kde.org/stable/haruna/1.9.1/haruna-1.9.1-windows-mingw-x86_64.7z",
+            "hash": "f878c479bca288608f4c9da84e4d5e8de5dac6b039b9f8b051c2e7d658179a5d"
+        }
+    },
+    "bin": "bin\\haruna.exe",
+    "shortcuts": [
+        [
+            "bin\\haruna.exe",
+            "Haruna"
+        ]
+    ],
+    "suggest": {
+        "yt-dlp": "yt-dlp"
+    },
+    "checkver": {
+        "url": "https://apps.kde.org/haruna/index.xml",
+        "regex": "/#([\\d.]+)</guid>"
+    },
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://download.kde.org/stable/haruna/$version/haruna-$version-windows-mingw-x86_64.7z"
+            }
+        },
+        "hash": {
+            "url": "$url.sha256"
+        }
+    }
+}

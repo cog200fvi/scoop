@@ -1,0 +1,41 @@
+{
+    "version": "2.0.0",
+    "description": "A simple screen recorder for Windows, macOS, and Linux.",
+    "homepage": "https://github.com/webadderallorg/Recordly",
+    "license": "AGPL-3.0-only",
+    "notes": [
+        "Do not use the in-app updater; it installs outside Scoop. Update with 'scoop update recordly'.",
+        "FFmpeg is bundled; no system ffmpeg needed. Settings and downloaded speech models live in the Electron userData folder (%APPDATA%\\Recordly).",
+        "Upstream states official binaries require a commercial license for some uses; see the project README."
+    ],
+    "architecture": {
+        "64bit": {
+            "url": "https://github.com/webadderallorg/Recordly/releases/download/v2.0.0/Recordly-windows-x64.exe#/dl.7z",
+            "hash": "1f5ebfc2a6f5448f4266ebfd4c97f7f4eff14285140298b16aae9bc6519cc834"
+        }
+    },
+    "pre_install": [
+        "$app7z = \"$dir\\`$PLUGINSDIR\\app-64.7z\"",
+        "if (!(Test-Path $app7z)) { throw 'app-64.7z not found in the NSIS package; upstream packaging may have changed.' }",
+        "Move-Item $app7z $dir -Force",
+        "Remove-Item $dir\\* -Exclude app-64.7z -Force -Recurse",
+        "Expand-7zipArchive \"$dir\\app-64.7z\" $dir -Removal"
+    ],
+    "bin": "Recordly.exe",
+    "shortcuts": [
+        [
+            "Recordly.exe",
+            "Recordly"
+        ]
+    ],
+    "checkver": {
+        "github": "https://github.com/webadderallorg/Recordly"
+    },
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://github.com/webadderallorg/Recordly/releases/download/v$version/Recordly-windows-x64.exe#/dl.7z"
+            }
+        }
+    }
+}

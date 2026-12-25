@@ -1,0 +1,39 @@
+{
+    "version": "1.0.0-rc8",
+    "description": "A lightweight native Steam client written in Rust with egui.",
+    "homepage": "https://github.com/mollie2999/Aurora",
+    "license": "MIT",
+    "notes": [
+        "Data (including login token) lives in %APPDATA%\\SteamInRust and %LOCALAPPDATA%\\SteamInRust; uninstalling does not delete it.",
+        "The portable build only notifies about updates; update with 'scoop update aurora-steam'.",
+        "If you let Aurora take over the steam:// protocol, hand it back in Aurora settings before uninstalling, or the protocol will point to a deleted exe."
+    ],
+    "architecture": {
+        "64bit": {
+            "url": "https://github.com/mollie2999/Aurora/releases/download/v1.0.0-rc8/Aurora-1.0.0-rc8-portable.zip",
+            "hash": "649aa8b570b1e1823559da5ef63be677a0b3952d8261d1e23b1846cb83a280e4"
+        }
+    },
+    "bin": "aurora.exe",
+    "shortcuts": [
+        [
+            "aurora.exe",
+            "Aurora"
+        ]
+    ],
+    "checkver": {
+        "url": "https://github.com/mollie2999/Aurora/releases.atom",
+        "regex": "<title>Aurora ([0-9A-Za-z.-]+)</title>"
+    },
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://github.com/mollie2999/Aurora/releases/download/v$version/Aurora-$version-portable.zip",
+                "hash": {
+                    "url": "$baseurl/SHA256SUMS.txt",
+                    "regex": "$sha256\\s+Aurora-$version-portable\\.zip"
+                }
+            }
+        }
+    }
+}
