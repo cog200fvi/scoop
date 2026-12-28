@@ -1,0 +1,38 @@
+{
+    "version": "1.9.10",
+    "description": "Ultra-light native desktop client for Meta Muse (muse.ai) with isolated multi-account switching, group chat and SKILL/MCP management",
+    "homepage": "https://museswitcher.org",
+    "license": "MIT",
+    "notes": [
+        "Do not use the in-app updater; it downloads the NSIS installer and installs outside Scoop. Update with 'scoop update muse-switcher'.",
+        "Quit the app from the system tray before updating or uninstalling; it minimizes to the tray by default and a running copy locks the old version folder.",
+        "Account data and WebView2 profiles live in %APPDATA%\\MuseSwitcher and are kept across updates and uninstall. Requires the Microsoft Edge WebView2 runtime, preinstalled on Windows 11 and most Windows 10 systems."
+    ],
+    "architecture": {
+        "64bit": {
+            "url": "https://github.com/lucaisgrowing/muse-switcher/releases/download/v1.9.10/Muse-Switcher-1.9.10-Windows-x64-setup.exe#/dl.7z",
+            "hash": "39ca0a84686467cbd7960875cd51edc615a845cceb37a8da2b0cb4c58f2ea1a9"
+        }
+    },
+    "pre_install": [
+        "Remove-Item \"$dir\\`$PLUGINSDIR\", \"$dir\\uninstall.exe\" -Force -Recurse -ErrorAction SilentlyContinue",
+        "if (!(Test-Path \"$dir\\muse-switcher.exe\")) { throw 'muse-switcher.exe not found in the NSIS package; upstream packaging may have changed.' }"
+    ],
+    "bin": "muse-switcher.exe",
+    "shortcuts": [
+        [
+            "muse-switcher.exe",
+            "Muse Switcher"
+        ]
+    ],
+    "checkver": {
+        "github": "https://github.com/lucaisgrowing/muse-switcher"
+    },
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://github.com/lucaisgrowing/muse-switcher/releases/download/v$version/Muse-Switcher-$version-Windows-x64-setup.exe#/dl.7z"
+            }
+        }
+    }
+}
