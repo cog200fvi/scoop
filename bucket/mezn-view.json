@@ -1,0 +1,44 @@
+{
+    "architecture": {
+        "64bit": {
+            "hash": "f9980b8fbed9a7d2aee32a427a7afec20750d4dd4e9caa3a1864d32771c0f8a7",
+            "url": "https://github.com/cog200fvi/mezn-view/releases/download/v0.1.7/mezn-view-x86_64-pc-windows-msvc.exe#/mezn-view.exe"
+        },
+        "arm64": {
+            "hash": "5d0f55bbb04e653aea88d592b6ef9ef20745fa6ea4353b8e9aab8418f040aff0",
+            "url": "https://github.com/cog200fvi/mezn-view/releases/download/v0.1.7/mezn-view-aarch64-pc-windows-msvc.exe#/mezn-view.exe"
+        }
+    },
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "hash": {
+                    "regex": "$sha256\\s+mezn-view-x86_64-pc-windows-msvc\\.exe",
+                    "url": "$baseurl/SHA256SUMS.txt"
+                },
+                "url": "https://github.com/cog200fvi/mezn-view/releases/download/v$version/mezn-view-x86_64-pc-windows-msvc.exe#/mezn-view.exe"
+            },
+            "arm64": {
+                "hash": {
+                    "regex": "$sha256\\s+mezn-view-aarch64-pc-windows-msvc\\.exe",
+                    "url": "$baseurl/SHA256SUMS.txt"
+                },
+                "url": "https://github.com/cog200fvi/mezn-view/releases/download/v$version/mezn-view-aarch64-pc-windows-msvc.exe#/mezn-view.exe"
+            }
+        }
+    },
+    "bin": "mezn-view.exe",
+    "checkver": {
+        "github": "https://github.com/cog200fvi/mezn-view"
+    },
+    "description": "Lightweight image and comic archive viewer (CBZ/ZIP, JPEG XL, AVIF, WebP)",
+    "homepage": "https://github.com/cog200fvi/mezn-view",
+    "license": "MIT",
+    "shortcuts": [
+        [
+            "mezn-view.exe",
+            "mezn-view"
+        ]
+    ],
+    "version": "0.1.7"
+}
